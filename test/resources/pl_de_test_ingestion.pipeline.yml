@@ -1,0 +1,14 @@
+resources:
+  pipelines:
+    pl_de_test_ingestion:
+      name: pl_de_test_ingestion
+      libraries:
+        - glob:
+            include: ../src/pl_de_test_ingestion/transformations/**
+      catalog: sbc_cdp_(classic)
+      channel: CURRENT
+      continuous: false
+      photon: true
+      root_path: ../src/pl_de_test_ingestion
+      schema: de_poc_cycle2
+      serverless: true
